@@ -253,20 +253,13 @@ public sealed partial class MainPageViewModel : INotifyPropertyChanged
             AreRadioButtonsEnabled = true;
         }
     }
-    public void ImageItemsView_DragOver(object sender, DragEventArgs e)
+    public async Task DropImages(DragEventArgs e)
     {
-        e.AcceptedOperation = DataPackageOperation.Copy;
-    }
-    public async void ImageItemsView_Drop(object sender, DragEventArgs e)
-    {
-        if (EnableAddButtons == true)
+        if (EnableAddButtons == false)
         {
-            await DropImages(e);
+            return;
         }
-    }
 
-    private async Task DropImages(DragEventArgs e)
-    {
         if (e.DataView.Contains(StandardDataFormats.StorageItems))
         {
             IReadOnlyList<IStorageItem> items = await e.DataView.GetStorageItemsAsync();

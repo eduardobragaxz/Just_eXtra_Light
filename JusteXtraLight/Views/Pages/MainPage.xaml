@@ -10,47 +10,41 @@
       mc:Ignorable="d"
       Loaded="Page_Loaded">
 
-    <!--<Page.Resources>
+    <Page.Resources>
 
-        <ResourceDictionary>
+        <Storyboard x:Name="FilesOverAnimation">
 
-            <ResourceDictionary.ThemeDictionaries>
+            <ColorAnimation From="{ThemeResource CardBackgroundFillColorDefault}"
+                            Storyboard.TargetName="ListBackgroundColor"
+                            Storyboard.TargetProperty="Color"
+                            To="{ThemeResource CardBackgroundFillColorSecondary}"
+                            Duration="0:0:.2" />
+            
+            <ColorAnimation From="{ThemeResource TextFillColorPrimary}"
+                            Storyboard.TargetName="DragAndDropTextColor"
+                            Storyboard.TargetProperty="Color"
+                            To="{ThemeResource TextFillColorSecondary}"
+                            Duration="0:0:.2" />
 
-                <ResourceDictionary x:Key="Light">
+        </Storyboard>
 
-                    <LinearGradientBrush EndPoint="0.5,1"
-                                         x:Key="ApplicationPageBackgroundThemeBrush"
-                                         StartPoint="0.5,0">
+        <Storyboard x:Name="FilesOutAnimation">
 
-                        <GradientStop Color="LightBlue"
-                                      Offset="0" />
-                        <GradientStop Color="MediumPurple"
-                                      Offset="0.5" />
+            <ColorAnimation From="{ThemeResource CardBackgroundFillColorSecondary}"
+                            Storyboard.TargetName="ListBackgroundColor"
+                            Storyboard.TargetProperty="Color"
+                            To="{ThemeResource CardBackgroundFillColorDefault}"
+                            Duration="0:0:.2" />
+            
+            <ColorAnimation From="{ThemeResource TextFillColorSecondary}"
+                            Storyboard.TargetName="DragAndDropTextColor"
+                            Storyboard.TargetProperty="Color"
+                            To="{ThemeResource TextFillColorPrimary}"
+                            Duration="0:0:.2" />
 
-                    </LinearGradientBrush>
+        </Storyboard>
 
-                </ResourceDictionary>
-
-                <ResourceDictionary x:Key="Dark">
-
-                    <LinearGradientBrush EndPoint="0.5,1"
-                                         x:Key="ApplicationPageBackgroundThemeBrush"
-                                         StartPoint="0.5,0">
-
-                        <GradientStop Color="DarkBlue"
-                                      Offset="0" />
-                        <GradientStop Color="MediumPurple"
-                                      Offset="0.5" />
-
-                    </LinearGradientBrush>
-
-                </ResourceDictionary>
-
-            </ResourceDictionary.ThemeDictionaries>
-
-        </ResourceDictionary>
-
-    </Page.Resources>-->
+    </Page.Resources>
 
     <Page.DataContext>
 
@@ -364,25 +358,42 @@
                        Grid.ColumnSpan="2"
                        Grid.Row="4"
                        HorizontalAlignment="Center"
+                       IsHitTestVisible="False"
                        x:Name="DragAndDropText"
                        Style="{StaticResource TitleTextBlockStyle}"
                        TextAlignment="Center"
                        x:Uid="DragAndDropInstructions"
                        VerticalAlignment="Center"
-                       Visibility="{x:Bind viewModel.ShowListText, Mode=OneWay}" />
+                       Visibility="{x:Bind viewModel.ShowListText, Mode=OneWay}">
+
+                <TextBlock.Foreground>
+
+                    <SolidColorBrush Color="{ThemeResource TextFillColorPrimary}"
+                                     x:Name="DragAndDropTextColor" />
+
+                </TextBlock.Foreground>
+                
+            </TextBlock>
 
             <ItemsView AllowDrop="True"
-                       Background="{ThemeResource AcrylicInAppFillColorDefaultBrush}"
                        BorderThickness="0"
                        CornerRadius="4,4,0,0"
-                       DragOver="{x:Bind viewModel.ImageItemsView_DragOver}"
-                       Drop="{x:Bind viewModel.ImageItemsView_Drop}"
+                       DragLeave="ImageItemsView_DragLeave"
+                       DragOver="ImageItemsView_DragOver"
+                       Drop="ImageItemsView_Drop"
                        Grid.ColumnSpan="2"
                        Grid.Row="4"
                        ItemsSource="{x:Bind viewModel.ImagesList}"
                        Margin="0,4,0,0"
                        x:Name="ImageItemsView"
                        SelectionMode="None">
+
+                <ItemsView.Background>
+
+                    <SolidColorBrush Color="{ThemeResource CardBackgroundFillColorDefault}"
+                                     x:Name="ListBackgroundColor" />
+
+                </ItemsView.Background>
 
                 <ItemsView.ItemTemplate>
 
